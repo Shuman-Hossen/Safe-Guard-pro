@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SafeGuard Pro",
+  "version": "3.0",
+  "description": "Smart Adult & Casino blocker with master lock and custom URL list.",
+  "action": { "default_popup": "popup.html" },
+  "permissions": ["storage", "activeTab"],
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { width: 360px; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; }
+        .container { padding: 15px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e1e8ed; padding-bottom: 10px; margin-bottom: 15px; }
+        .header h2 { margin: 0; color: #1a73e8; font-size: 18px; }
+        .lock-btn { padding: 6px 12px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; }
+        .locked-state { background-color: #e6f4ea; color: #137333; border: 1px solid #137333; }
+        .unlocked-state { background-color: #fce8e6; color: #c5221f; border: 1px solid #c5221f; }
+        
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 15px; }
+        .card-title { font-size: 14px; font-weight: bold; margin: 0 0 10px 0; color: #444; }
+        
+        .input-group { display: flex; gap: 5px; margin-bottom: 5px; }
+        input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+        .btn-add { background: #1a73e8; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-add:hover { background: #1557b0; }
+        
+        .note { font-size: 11px; color: #666; margin-top: 5px; line-height: 1.4; font-style: italic; }
+        ul { list-style: none; padding: 0; margin: 10px 0 0 0; max-height: 120px; overflow-y: auto; }
+        li { display: flex; justify-content: space-between; background: #f8f9fa; padding: 6px 10px; border-radius: 4px; margin-bottom: 5px; font-size: 13px; border: 1px solid #eee; }
+        .delete-btn { color: #ea4335; cursor: pointer; background: none; border: none; font-weight: bold; }
+        
+        /* Modal Styles */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 20px; border-radius: 8px; width: 80%; text-align: center; }
+        .modal-content input { width: 90%; margin-bottom: 10px; }
+        .btn-modal { background: #34a853; color: white; width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; margin-top: 5px;}
+        .btn-cancel { background: transparent; color: #666; margin-top: 10px; cursor: pointer; border: none; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>🛡️ SafeGuard Pro</h2>
+        <button id="lock-toggle-btn" class="lock-btn locked-state">🔒 Locked</button>
+    </div>
+
+    <div class="card" style="border-left: 4px solid #fbbc04;">
+        <h3 class="card-title">🎯 Single App Mode (Focus)</h3>
+        <div class="input-group">
+            <input type="text" id="whitelist-url" placeholder="e.g. youtube.com">
+            <button class="btn-add" id="btn-set-whitelist">Set</button>
+        </div>
+        <p class="note"><strong>Note:</strong> Enter a URL here to block EVERYTHING else on the internet. Only this specific website will work.</p>
+        <div id="active-whitelist" style="display:none; margin-top: 5px; font-size: 13px; color: #b06000; font-weight: bold;">
+            Currently Allowed: <span id="wl-display"></span> 
+            <button class="delete-btn" id="btn-clear-wl">❌</button>
+        </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid #ea4335;">
+        <h3 class="card-title">🚫 Block Specific Websites</h3>
+        <div class="input-group">
+            <input type="text" id="blacklist-url" placeholder="e.g. facebook.com">
+            <button class="btn-add" id="btn-add-blacklist">Block</button>
+        </div>
+        <p class="note"><strong>Note:</strong> Adult and Casino sites are blocked automatically. Add any other specific sites you want to block here.</p>
+        
+        <ul id="blacklist-ul"></ul>
+    </div>
+</div>
+
+<div id="auth-modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modal-title" style="margin-top:0;">Setup Lock</h3>
+        <p id="modal-desc" class="note">Set a password to secure your settings.</p>
+        
+        <input type="email" id="auth-email" placeholder="Gmail Address" style="display:none;">
+        <input type="password" id="auth-pass" placeholder="Password">
+        
+        <button class="btn-modal" id="btn-submit-auth">Confirm</button>
+        <button class="btn-cancel" id="btn-cancel-auth">Cancel</button>
+    </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
